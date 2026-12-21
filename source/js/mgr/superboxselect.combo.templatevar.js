@@ -92,6 +92,35 @@ SuperBoxSelect.combo.SuperBoxSelectTV = Ext.extend(SuperBoxSelect.combo.SuperBox
             console.log('Unable to find select element');
         }
         this.store.baseParams.originalValue = this.value;
+        this.store.on('load', this.checkMissingValues, this);
+    },
+    checkMissingValues: function (store, records, options) {
+        var params = (options && options.params) || {};
+        var isValuesQuery = params.valuesqry || store.baseParams.valuesqry;
+        if (!isValuesQuery) {
+            return;
+        }
+        var query = params.query || store.baseParams.query || '';
+        var found = {};
+        Ext.each(records, function (record) {
+            found[String(record.get('id'))] = true;
+        });
+        var missing = [];
+        Ext.each(query.split('||'), function (value) {
+            if (value !== '' && !found[value]) {
+                missing.push(value);
+            }
+        });
+        if (!this.missingEl && missing.length) {
+            this.missingEl = Ext.DomHelper.insertAfter(this.outerWrapEl || this.el, {
+                tag: 'div',
+                cls: 'superboxselect-missing'
+            }, true);
+        }
+        if (this.missingEl) {
+            this.missingEl.update(missing.length ? _('superboxselect.missing_msg').replace('{ids}', Ext.util.Format.htmlEncode(missing.join(', '))) : '');
+            this.missingEl.setDisplayed(missing.length > 0);
+        }
     },
     beforeadditem: function (bs) {
         if (this.maxElements) {
@@ -166,17 +195,6 @@ SuperBoxSelect.combo.SuperBoxSelectTV = Ext.extend(SuperBoxSelect.combo.SuperBox
         sortElementsByListIndex(viewList);
         syncElementsByValue(viewList, dataInputList[0].children);
         cmp.value = cmp.getValue();
-    },
-    getElementComponentContext: function (el) {
-        var parentClassList = Array.prototype.slice.call(el.classList);
-        if (el.tagName !== 'body') {
-            return null;
-        }
-        if (parentClassList.indexOf('x-superboxselect')) {
-            return el;
-        } else {
-            getElementComponentContext(el.parentElement);
-        }
     },
     fireResourceFormChange: function () {
         this.store.baseParams.originalValue = this.getValue();

@@ -28,7 +28,7 @@ class SuperboxselectUsersGetListProcessor extends ObjectGetListProcessor
         $tv = $this->modx->getObject('modTemplateVar', $tvid);
         if ($tv) {
             $tvProperties = $tv->get('input_properties');
-        } elseif ($this->getProperty('useRequest', 0)) {
+        } elseif ($this->getBooleanProperty('useRequest', false)) {
             $tvProperties = $this->getProperties();
         } else {
             $tvProperties = [];
@@ -40,7 +40,10 @@ class SuperboxselectUsersGetListProcessor extends ObjectGetListProcessor
 
         $c->select($this->modx->getSelectColumns($c->getClass(), $c->getAlias(), '', ['id', 'username']));
 
-        if (!empty($allowedUsergroups) || !empty($deniedUsergroups)) {
+        $allowedUsergroups = array_filter(array_map('trim', explode(',', $allowedUsergroups)));
+        $deniedUsergroups = array_filter(array_map('trim', explode(',', $deniedUsergroups)));
+
+        if (!empty($allowedUsergroups)) {
             $c->leftJoin('modUserGroupMember', 'modUserGroupMember', [
                 'modUserGroupMember.member = modUser.id'
             ]);
@@ -48,21 +51,18 @@ class SuperboxselectUsersGetListProcessor extends ObjectGetListProcessor
                 'modUserGroup.id = modUserGroupMember.user_group'
             ]);
             $c->groupby('modUser.id');
-            if (!empty($allowedUsergroups)) {
-                $allowedUsergroups = explode(',', $allowedUsergroups);
-                $c->where([
-                    'modUserGroup.name:IN' => $allowedUsergroups
-                ]);
-            }
-            if (!empty($deniedUsergroups)) {
-                $deniedUsergroups = explode(',', $deniedUsergroups);
-                $c->where([
-                    [
-                        'modUserGroup.name:NOT IN' => $deniedUsergroups,
-                        'OR:modUserGroup.name:IS' => null
-                    ]
-                ]);
-            }
+            $c->where([
+                'modUserGroup.name:IN' => $allowedUsergroups
+            ]);
+        }
+        if (!empty($deniedUsergroups)) {
+            // Exclude users that are member of any denied group, even if they are member of other groups too
+            $denied = $this->modx->newQuery('modUserGroupMember');
+            $denied->innerJoin('modUserGroup', 'DeniedGroup', 'DeniedGroup.id = modUserGroupMember.user_group');
+            $denied->select('modUserGroupMember.member');
+            $denied->where(['DeniedGroup.name:IN' => array_values($deniedUsergroups)]);
+            $denied->prepare();
+            $c->where(['modUser.id NOT IN (' . $denied->toSQL() . ')']);
         }
 
         $c = parent::prepareQueryBeforeCount($c);
@@ -89,11 +89,19 @@ class SuperboxselectUsersGetListProcessor extends ObjectGetListProcessor
      */
     public function prepareQueryAfterCount(xPDOQuery $c)
     {
-        $id = $this->getProperty('id');
-        if (!empty($id)) {
+        $valuesqry = $this->getProperty('valuesqry');
+        if (!empty($valuesqry)) {
+            $query = $this->getProperty('query');
             $c->where([
-                'id:IN' => array_map('intval', explode('||', $id))
+                'id:IN' => array_map('intval', explode('||', $query))
             ]);
+        } else {
+            $id = $this->getProperty('id');
+            if (!empty($id)) {
+                $c->where([
+                    'id:IN' => array_map('intval', explode('||', $id))
+                ]);
+            }
         }
         if ($this->getProperty('sortBy')) {
             $c->sortby($this->getProperty('sortBy'), $this->getProperty('sortDir'));

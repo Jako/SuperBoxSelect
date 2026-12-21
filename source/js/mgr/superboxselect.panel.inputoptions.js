@@ -69,7 +69,7 @@ SuperBoxSelect.panel.InputOptions = function (config) {
                     cls: 'desc-under'
                 }]
             }, (SuperBoxSelect.config.advanced) ? {
-                columnWidth: .33,
+                columnWidth: 0.33,
                 layout: 'form',
                 labelAlign: 'top',
                 items: [{
@@ -103,7 +103,7 @@ SuperBoxSelect.panel.InputOptions = function (config) {
                     name: 'inopt_stackItems',
                     hiddenName: 'inopt_stackItems',
                     id: 'inopt_stackItems',
-                    value: this.params.stackItems === 1 || this.params.stackItems === 'true' ? 1 : 0,
+                    value: SuperBoxSelect.toBool(this.params.stackItems, 0),
                     anchor: '100%',
                     listeners: {
                         change: {
@@ -121,7 +121,7 @@ SuperBoxSelect.panel.InputOptions = function (config) {
         }, {
             layout: 'column',
             items: [{
-                columnWidth: .33,
+                columnWidth: 0.33,
                 layout: 'form',
                 labelAlign: 'top',
                 items: [{
@@ -131,7 +131,7 @@ SuperBoxSelect.panel.InputOptions = function (config) {
                     name: 'inopt_allowBlank',
                     hiddenName: 'inopt_allowBlank',
                     id: 'inopt_allowBlank',
-                    value: this.params.allowBlank === 0 || this.params.allowBlank === 'false' ? 0 : 1,
+                    value: SuperBoxSelect.toBool(this.params.allowBlank, 1),
                     anchor: '100%',
                     listeners: {
                         change: {
@@ -146,7 +146,7 @@ SuperBoxSelect.panel.InputOptions = function (config) {
                     cls: 'desc-under'
                 }]
             }, {
-                columnWidth: .33,
+                columnWidth: 0.33,
                 layout: 'form',
                 labelAlign: 'top',
                 items: [{
@@ -172,7 +172,7 @@ SuperBoxSelect.panel.InputOptions = function (config) {
                     cls: 'desc-under'
                 }]
             }, {
-                columnWidth: .34,
+                columnWidth: 0.34,
                 layout: 'form',
                 labelAlign: 'top',
                 items: [{
@@ -182,7 +182,7 @@ SuperBoxSelect.panel.InputOptions = function (config) {
                     name: 'inopt_forceSelection',
                     hiddenName: 'inopt_forceSelection',
                     id: 'inopt_forceSelection',
-                    value: this.params.forceSelection === 0 || this.params.forceSelection === 'false' ? 0 : 1,
+                    value: SuperBoxSelect.toBool(this.params.forceSelection, 0),
                     anchor: '100%',
                     listeners: {
                         change: {
@@ -200,7 +200,7 @@ SuperBoxSelect.panel.InputOptions = function (config) {
         }, (SuperBoxSelect.config.advanced) ? {
             layout: 'column',
             items: [{
-                columnWidth: .5,
+                columnWidth: 0.5,
                 layout: 'form',
                 labelAlign: 'top',
                 items: [{
@@ -225,7 +225,7 @@ SuperBoxSelect.panel.InputOptions = function (config) {
                     cls: 'desc-under'
                 }]
             }, {
-                columnWidth: .5,
+                columnWidth: 0.5,
                 layout: 'form',
                 labelAlign: 'top',
                 items: [{
@@ -275,7 +275,7 @@ SuperBoxSelect.panel.InputOptions = function (config) {
                     this.getEl().select('img').on('click', function () {
                         var msg = '<span style="display: inline-block; text-align: center;">&copy; 2011-2016 by Benjamin Vauchel <a href="https://github.com/benjamin-vauchel" target="_blank">github.com/benjamin-vauchel</a><br>' +
                             '<img src="' + SuperBoxSelect.config.assetsUrl + 'img/treehill-studio.png" srcset="' + SuperBoxSelect.config.assetsUrl + 'img/treehill-studio@2x.png 2x" alt="Treehill Studio" style="margin-top: 10px"><br>' +
-                            '&copy; 2016-2025 by <a href="https://treehillstudio.com" target="_blank">treehillstudio.com</a></span>';
+                            '&copy; 2016-2026 by <a href="https://treehillstudio.com" target="_blank">treehillstudio.com</a></span>';
                         Ext.Msg.show({
                             title: _('superboxselect') + ' ' + SuperBoxSelect.config.version,
                             msg: msg,

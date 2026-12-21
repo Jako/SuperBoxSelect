@@ -28,7 +28,7 @@ class SuperboxselectResourcesGetListProcessor extends ObjectGetListProcessor
         $tv = $this->modx->getObject('modTemplateVar', $tvid);
         if ($tv) {
             $tvProperties = $tv->get('input_properties');
-        } elseif ($this->getProperty('useRequest', 0)) {
+        } elseif ($this->getBooleanProperty('useRequest', false)) {
             $tvProperties = $this->getProperties();
         } else {
             $tvProperties = [];
@@ -44,6 +44,7 @@ class SuperboxselectResourcesGetListProcessor extends ObjectGetListProcessor
         $parents = ($parents) ? explode(',', $parents) : [];
         $depth = (int)$this->modx->getOption('depth', $tvProperties, 10, true);
         $valueField = $this->modx->getOption('valueField', $tvProperties, 'id', true);
+        $valueField = (in_array($valueField, $this->modx->getFields($this->classKey))) ? $valueField : 'id';
 
         if ($where) {
             $where = json_decode($where, true);

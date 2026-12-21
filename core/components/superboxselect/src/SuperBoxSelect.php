@@ -3,7 +3,7 @@
  * SuperBoxSelect
  *
  * Copyright 2011-2016 by Benjamin Vauchel <contact@omycode.fr>
- * Copyright 2016-2025 by Thomas Jakobi <office@treehillstudio.com>
+ * Copyright 2016-2026 by Thomas Jakobi <office@treehillstudio.com>
  *
  * @package superboxselect
  * @subpackage classfile
@@ -40,7 +40,7 @@ class SuperBoxSelect
      * The version
      * @var string $version
      */
-    public $version = '3.1.3';
+    public $version = '3.1.4';
 
     /**
      * The class options
@@ -178,7 +178,7 @@ class SuperBoxSelect
         ]);
 
         $this->modx->controller->addHtml('<script type="text/javascript">'
-            . 'SuperBoxSelect.config = ' . json_encode($this->options, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . ';'
+            . 'SuperBoxSelect.config = ' . json_encode($this->getManagerOptions(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . ';'
             . '</script>');
     }
 
@@ -221,10 +221,12 @@ class SuperBoxSelect
         $customTypes = $this->modx->invokeEvent('OnSuperboxselectTypeOptions', [
             'option' => 'inputOptions'
         ]);
-        foreach ($customTypes as $customType) {
-            $customType = unserialize($customType);
-            if ($customType) {
-                $types = array_merge($types, $customType);
+        if (is_array($customTypes)) {
+            foreach ($customTypes as $customType) {
+                $customType = unserialize($customType);
+                if ($customType) {
+                    $types = array_merge($types, $customType);
+                }
             }
         }
 
@@ -350,5 +352,23 @@ class SuperBoxSelect
             }
         }
         return $output;
+    }
+
+    /**
+     * Get the options used by the manager scripts, so that no server paths are output in the manager
+     *
+     * @param array|null $options Options to filter instead of the class options
+     * @return array
+     */
+    public function getManagerOptions(?array $options = null): array
+    {
+        return array_intersect_key($options ?? $this->options, array_flip([
+            'advanced',
+            'assetsUrl',
+            'connectorUrl',
+            'debug',
+            'modxversion',
+            'version',
+        ]));
     }
 }

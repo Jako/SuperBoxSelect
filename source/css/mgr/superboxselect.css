@@ -2,6 +2,13 @@
   padding-top: 0;
 }
 
+.superboxselect-missing {
+  color: #b94a00;
+  font-size: 12px;
+  margin-top: 4px;
+  max-width: 400px;
+}
+
 .superboxselect-tv .x-superboxselect-btns .x-superboxselect-btn-clear, .superboxselect-tv .x-superboxselect-btns .x-superboxselect-btn-expand {
   width: 30px;
   height: 30px;
@@ -83,9 +90,9 @@
 }
 
 .treehillstudio_window a {
-  color: rgb(178.3157894737, 191.4868421053, 39.5131578947);
+  color: rgb(69.9277605779%, 75.092879257%, 15.4953560372%);
   text-decoration: none;
 }
 .treehillstudio_window a:hover {
-  color: rgb(119.2631578947, 128.0723684211, 26.4276315789);
+  color: rgb(46.7698658411%, 50.2244582043%, 10.3637770898%);
 }

@@ -33,7 +33,7 @@ SuperBoxSelect.panel.InputOptionsUsers = function (config) {
                     items: [{
                         xtype: 'textfield',
                         fieldLabel: _('superboxselect.allowedUsergroups'),
-                        description: MODx.expandHelp ? '' : _('rsuperboxselect.allowedUsergroups_desc'),
+                        description: MODx.expandHelp ? '' : _('superboxselect.allowedUsergroups_desc'),
                         name: 'inopt_allowedUsergroups',
                         id: this.ident + 'inopt_allowedUsergroups',
                         value: this.params.allowedUsergroups || '',
@@ -57,7 +57,7 @@ SuperBoxSelect.panel.InputOptionsUsers = function (config) {
                     items: [{
                         xtype: 'textfield',
                         fieldLabel: _('superboxselect.deniedUsergroups'),
-                        description: MODx.expandHelp ? '' : _('rsuperboxselect.deniedUsergroups_desc'),
+                        description: MODx.expandHelp ? '' : _('superboxselect.deniedUsergroups_desc'),
                         name: 'inopt_deniedUsergroups',
                         id: this.ident + 'inopt_deniedUsergroups',
                         value: this.params.deniedUsergroups || '',
@@ -75,7 +75,7 @@ SuperBoxSelect.panel.InputOptionsUsers = function (config) {
                         cls: 'desc-under'
                     }]
                 }, {
-                    columnWidth: .34,
+                    columnWidth: 0.34,
                     layout: 'form',
                     labelAlign: 'top',
                     hidden: !SuperBoxSelect.config.advanced,

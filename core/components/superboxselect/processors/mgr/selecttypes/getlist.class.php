@@ -27,10 +27,12 @@ class SuperboxselectSelecttypesGetListProcessor extends Processor
         $customTypes = $this->modx->invokeEvent('OnSuperboxselectTypeOptions', [
             'option' => 'list'
         ]);
-        foreach ($customTypes as $customType) {
-            $customType = unserialize($customType);
-            if ($customType) {
-                $types = array_merge($types, $customType);
+        if (is_array($customTypes)) {
+            foreach ($customTypes as $customType) {
+                $customType = unserialize($customType);
+                if ($customType) {
+                    $types = array_merge($types, $customType);
+                }
             }
         }
 

@@ -6,7 +6,7 @@
         var tv{$tv->id}store = {literal}new Ext.data.JsonStore({
             id: 'id',
             root: 'results',
-            fields: ['id', 'title'],{/literal}
+            fields: {/literal}{$storeFields|default:'["id", "title"]'}{literal},{/literal}
             url: '{$connector}',{literal}
             remoteSort: true,
             baseParams: {{/literal}{$baseParams|default|regex_replace:"/^\{(.*)\n\}$/sm":"$1"|indent:12}{literal}

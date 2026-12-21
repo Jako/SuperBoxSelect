@@ -25,6 +25,7 @@ class ObjectGetListProcessor extends modObjectGetListProcessor
 
     protected $search = [];
     protected $nameField = 'name';
+    protected $idField = 'id';
 
     /**
      * {@inheritDoc}
@@ -83,10 +84,11 @@ class ObjectGetListProcessor extends modObjectGetListProcessor
     public function prepareQueryBeforeCount(xPDOQuery $c)
     {
         $valuesQuery = $this->getProperty('valuesqry');
-        $query = (!$valuesQuery) ? $this->getProperty('query') : '';
-        if (!empty($query)) {
-            if (filter_var($query, FILTER_VALIDATE_INT)) {
-                $conditions = ['CAST(`' . $c->getAlias() . '`.`id` AS CHAR) LIKE "%' . intval($query) . '%"'];
+        $query = (!$valuesQuery) ? trim((string)$this->getProperty('query')) : '';
+        // A query of '0' is a valid search term, so don't use empty()
+        if ($query !== '') {
+            if (filter_var($query, FILTER_VALIDATE_INT) !== false) {
+                $conditions = ['CAST(`' . $c->getAlias() . '`.`' . $this->idField . '` AS CHAR) LIKE "%' . intval($query) . '%"'];
             } else {
                 $conditions = [];
             }
@@ -110,7 +112,7 @@ class ObjectGetListProcessor extends modObjectGetListProcessor
         $id = (!$valuesQuery) ? $this->getProperty('id') : $this->getProperty('query');
         if (!empty($id)) {
             $c->where([
-                $this->classKey . '.id:IN' => array_map('intval', explode('|', $id))
+                $this->classKey . '.id:IN' => array_map('intval', explode('||', $id))
             ]);
         }
 

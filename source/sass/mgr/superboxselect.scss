@@ -6,6 +6,15 @@ $treehillstudio-color: #cbd842;
   padding-top: 0;
 }
 
+$warning-color: #b94a00;
+
+.superboxselect-missing {
+  color: $warning-color;
+  font-size: 12px;
+  margin-top: 4px;
+  max-width: 400px;
+}
+
 .superboxselect-tv {
   .x-superboxselect-btns {
     .x-superboxselect-btn-clear {

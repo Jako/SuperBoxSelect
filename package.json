@@ -1,32 +1,32 @@
 {
+  "fullname": "SuperBoxSelect",
   "name": "superboxselect",
-  "description": "Advanced listbox/resource list custom template variable",
+  "description": "Advanced Listbox/Resource List Template Variable",
   "author": "Thomas Jakobi <office@treehillstudio.com>",
   "private": true,
+  "version": "3.1.4",
+  "phpversion": "7.2",
+  "modxversion": "2.6",
+  "startYear": "2016",
+  "scripts": {
+    "build": "node build.js",
+    "build:bump": "node build.js bump",
+    "build:scripts": "node build.js scripts",
+    "build:sass": "node build.js sass",
+    "build:images": "node build.js images"
+  },
   "devDependencies": {
-    "@fomantic/gulp-header": "^2.1.1",
-    "autoprefixer": "^10.4.21",
-    "cssnano": "^7.0.7",
-    "date-format": "^4.0.14",
-    "gulp": "^5.0.0",
-    "gulp-concat": "^2.6.1",
-    "gulp-footer": "^2.1.0",
-    "gulp-postcss": "^10.0.0",
-    "gulp-rename": "^2.0.0",
-    "gulp-replace": "^1.1.4",
-    "gulp-sass": "^6.0.1",
-    "gulp-uglify": "^3.0.2",
-    "postcss": "^8.5.3",
-    "sass": "^1.89.0",
-    "uglify-js": "^3.19.3"
+    "autoprefixer": "^10.7.1",
+    "cssnano": "^10.2.0",
+    "postcss": "^8.5.35",
+    "sass": "^2.2.0",
+    "terser": "^5.51.4"
   },
   "dependencies": {
-    "sortablejs": "^1.15.6"
+    "sortablejs": "^1.15.7"
   },
   "browserslist": [
-    "last 2 version",
     "> 1%",
-    "maintained node versions",
-    "not dead"
+    "defaults"
   ]
 }

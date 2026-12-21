@@ -41,13 +41,16 @@ class SuperboxselectCustomTableGetListProcessor extends ObjectGetListProcessor
         $this->modx->addPackage($packageName, $modelPath);
 
         $this->classKey = $this->modx->getOption('className', $tvProperties, '', true);
-        $this->valueField = $this->modx->getPK($this->classKey);
+        $valueField = $this->modx->getPK($this->classKey);
+        // Use the first field of a composite primary key
+        $this->valueField = is_array($valueField) ? reset($valueField) : $valueField;
+        $this->idField = $this->valueField;
         $selectedFields = trim($this->modx->getOption('selectedFields', $tvProperties, '', true));
         if ($selectedFields) {
-            $this->search = explode(',', $selectedFields);
+            $this->search = array_map('trim', explode(',', $selectedFields));
             $this->selectedFields = array_unique(array_merge([$this->valueField], $this->search));
         }
-        $this->defaultSortField = 'BINARY ' . $this->search[0];
+        $this->defaultSortField = (!empty($this->search)) ? 'BINARY ' . $this->search[0] : $this->valueField;
     }
 
     /**
@@ -58,12 +61,10 @@ class SuperboxselectCustomTableGetListProcessor extends ObjectGetListProcessor
     {
         $c = parent::prepareQueryBeforeCount($c);
 
-        $c->select($this->modx->getSelectColumns($c->getClass(), $c->getAlias(), '', $this->selectedFields));
-
         // Exclude original value
         $originalValue = $this->getProperty('originalValue');
         if ($originalValue) {
-            $originalValue = array_map('intval', explode('||', $originalValue));
+            $originalValue = array_map('trim', explode('||', $originalValue));
             $c->where([
                 $this->valueField . ':NOT IN' => $originalValue
             ]);
@@ -82,6 +83,11 @@ class SuperboxselectCustomTableGetListProcessor extends ObjectGetListProcessor
      */
     public function prepareQueryAfterCount(xPDOQuery $c)
     {
+        // Select the fields after the count, because the count query resets the selected columns
+        if ($this->selectedFields) {
+            $c->select($this->modx->getSelectColumns($c->getClass(), $c->getAlias(), '', $this->selectedFields));
+        }
+
         $valuesqry = $this->getProperty('valuesqry');
         if (!empty($valuesqry)) {
             $query = $this->getProperty('query');
@@ -92,7 +98,7 @@ class SuperboxselectCustomTableGetListProcessor extends ObjectGetListProcessor
             $id = $this->getProperty('id');
             if (!empty($id)) {
                 $c->where([
-                    $this->valueField . ':IN' => array_map('intval', explode('||', $id))
+                    $this->valueField . ':IN' => array_map('trim', explode('||', $id))
                 ]);
             }
         }
@@ -101,6 +107,25 @@ class SuperboxselectCustomTableGetListProcessor extends ObjectGetListProcessor
         }
         $c->sortby($this->getProperty('defaultSortField'), $this->getProperty('defaultSortDirection'));
         return $c;
+    }
+
+    /**
+     * Return the primary key as id, the selected fields and a title (the title field or the first selected field).
+     *
+     * @param xPDOObject $object
+     * @return array
+     */
+    public function prepareRow(xPDOObject $object)
+    {
+        $row = [];
+        foreach ($this->search as $field) {
+            $row[$field] = $object->get($field);
+        }
+        $row['id'] = $object->get($this->valueField);
+        if (!in_array('title', $this->search)) {
+            $row['title'] = (!empty($this->search)) ? $row[$this->search[0]] : $row['id'];
+        }
+        return $row;
     }
 }
 

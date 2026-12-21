@@ -27,7 +27,7 @@ SuperBoxSelect.panel.InputOptionsResources = function (config) {
             items: [{
                 layout: 'column',
                 items: [{
-                    columnWidth: .5,
+                    columnWidth: 0.5,
                     layout: 'form',
                     labelAlign: 'top',
                     items: [{
@@ -51,7 +51,7 @@ SuperBoxSelect.panel.InputOptionsResources = function (config) {
                         cls: 'desc-under'
                     }]
                 }, {
-                    columnWidth: .5,
+                    columnWidth: 0.5,
                     layout: 'form',
                     labelAlign: 'top',
                     items: [{
@@ -88,7 +88,7 @@ SuperBoxSelect.panel.InputOptionsResources = function (config) {
                         name: 'inopt_limitRelatedContext',
                         hiddenName: 'inopt_limitRelatedContext',
                         id: this.ident + 'inopt_limitRelatedContext',
-                        value: this.params.limitRelatedContext === 1 || this.params.limitRelatedContext === 'true' ? 1 : 0,
+                        value: SuperBoxSelect.toBool(this.params.limitRelatedContext, 0),
                         anchor: '100%',
                         listeners: {
                             change: {
@@ -103,7 +103,7 @@ SuperBoxSelect.panel.InputOptionsResources = function (config) {
                         cls: 'desc-under'
                     }]
                 }, {
-                    columnWidth: .5,
+                    columnWidth: 0.5,
                     layout: 'form',
                     labelAlign: 'top',
                     hidden: !SuperBoxSelect.config.advanced,

@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.4] - 2026-12-21
+
+### Added
+
+- Show a warning, if saved entries are not available any more and would be removed when saving
+
+### Changed
+
+- Don't expose server paths in the manager page options
+
+### Fixed
+
+- Exclude users of denied user groups and load only the selected users in the users select type
+- Use the selected fields in the field template of the custom table select type
+- Show the saved boolean input options correctly in the template variable settings
+- Use No as the default of the Force Selection to List option in the template variable settings
+- Support custom tables with a primary key other than id
+- Show the usergroup help texts and use the default input options for template variables without saved options
+- Fix searching for a zero in the select types
+- Correct some translations
+
 ## [3.1.3] - 2025-11-14
 
 ### Added
