@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Show the usergroup help texts and use the default input options for template variables without saved options
 - Fix searching for a zero in the select types
 - Correct some translations
+- Fix a TypeError in the template variable input, if the max elements or page size option is empty
 
 ## [3.1.3] - 2025-11-14
 

@@ -40,7 +40,7 @@ class SuperBoxSelect
      * The version
      * @var string $version
      */
-    public $version = '3.1.4';
+    public $version = '3.1.4-pl2';
 
     /**
      * The class options

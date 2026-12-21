@@ -130,8 +130,8 @@ class SuperboxselectInputRender extends modTemplateVarInputRender
             'allowBlank' => $this->getBooleanOption('allowBlank', $params, 1),
             'fieldTpl' => $this->getOption('fieldTpl', $params),
             'forceSelection' => $this->getBooleanOption('forceSelection', $params),
-            'maxElements' => $this->getOption('maxElements', $params, 0) * 1,
-            'pageSize' => $this->getOption('pageSize', $params, 10) * 1,
+            'maxElements' => (int)$this->getOption('maxElements', $params, 0, true),
+            'pageSize' => (int)$this->getOption('pageSize', $params, 10, true),
             'stackItems' => $this->getBooleanOption('stackItems', $params)
         ];
         if ($params['maxElements'] == 1) {
